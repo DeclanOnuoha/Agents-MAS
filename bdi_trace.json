@@ -1,0 +1,1377 @@
+[
+  {
+    "request_id": "47622040-296e-4768-8f23-79d12a85d56f",
+    "scenario": "software_deal",
+    "query": "crimson",
+    "trace_count": 1,
+    "traces": [
+      {
+        "agent_name": "SoftwareCoordinatorAgent",
+        "selected_plan": "handle_ambiguity",
+        "reason": "The requested game title is ambiguous, so the coordinator must ask the user to choose an exact title before querying source agents.",
+        "beliefs": {
+          "game_title": "crimson",
+          "match_mode": "fuzzy",
+          "match_status": "ambiguous",
+          "resolved_game_title": null,
+          "suggestion_count": 2,
+          "title_is_resolved": false,
+          "title_is_ambiguous": true,
+          "title_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "software_source_agents_available": true
+        },
+        "goals": [
+          "resolve_software_title",
+          "avoid_edition_mixups",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_software_sources",
+          "handle_not_found"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "47b23ccb-f921-40d1-b887-570e8d9f06ef",
+    "scenario": "software_deal",
+    "query": "Crimson Desert",
+    "trace_count": 2,
+    "traces": [
+      {
+        "agent_name": "SoftwareCoordinatorAgent",
+        "selected_plan": "query_software_sources",
+        "reason": "The requested game title resolved to one exact title, so source agents can be queried safely.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "match_mode": "exact",
+          "match_status": "resolved",
+          "resolved_game_title": "Crimson Desert",
+          "suggestion_count": 0,
+          "title_is_resolved": true,
+          "title_is_ambiguous": false,
+          "title_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "software_source_agents_available": true
+        },
+        "goals": [
+          "resolve_software_title",
+          "avoid_edition_mixups",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_software_sources",
+          "handle_not_found"
+        ]
+      },
+      {
+        "agent_name": "RecommendationAgent",
+        "selected_plan": "select_legitimate_and_warn",
+        "reason": "A legitimate deal exists and gray-market offers are present, so the agent selects a legitimate deal and treats gray-market offers as warnings.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "total_deal_count": 7,
+          "legitimate_deal_count": 5,
+          "gray_market_deal_count": 2,
+          "legitimate_deal_available": true,
+          "gray_market_available": true,
+          "gray_market_is_risky": true
+        },
+        "goals": [
+          "recommend_best_legitimate_deal",
+          "avoid_recommending_gray_market_as_main_choice",
+          "warn_about_gray_market"
+        ],
+        "considered_plans": [
+          "select_legitimate_and_warn",
+          "select_legitimate_only",
+          "report_no_legitimate_deal"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "c215ecab-06a1-4e00-8740-ded453b88a9f",
+    "scenario": "local_console_search",
+    "query": "playstation",
+    "trace_count": 1,
+    "traces": [
+      {
+        "agent_name": "LocalCoordinatorAgent",
+        "selected_plan": "handle_ambiguity",
+        "reason": "The requested console product is ambiguous, so the coordinator must ask the user to choose an exact product before querying source agents.",
+        "beliefs": {
+          "product_name": "playstation",
+          "max_price": 500.0,
+          "radius_km": 15.0,
+          "match_mode": "fuzzy",
+          "match_status": "ambiguous",
+          "resolved_product_name": null,
+          "suggestion_count": 2,
+          "product_is_resolved": false,
+          "product_is_ambiguous": true,
+          "product_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "price_constraint_present": true,
+          "radius_constraint_present": true,
+          "console_source_agents_available": true
+        },
+        "goals": [
+          "resolve_console_product",
+          "avoid_console_edition_mixups",
+          "respect_user_price_and_radius_constraints",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_console_sources",
+          "handle_not_found"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "c6909f10-915f-4ea4-99d8-940ae0810c8a",
+    "scenario": "local_console_search",
+    "query": "PlayStation 5 Disc Edition",
+    "trace_count": 2,
+    "traces": [
+      {
+        "agent_name": "LocalCoordinatorAgent",
+        "selected_plan": "query_console_sources",
+        "reason": "The requested console product resolved to one exact title, so official and marketplace source agents can be queried safely.",
+        "beliefs": {
+          "product_name": "PlayStation 5 Disc Edition",
+          "max_price": 500.0,
+          "radius_km": 15.0,
+          "match_mode": "exact",
+          "match_status": "resolved",
+          "resolved_product_name": "PlayStation 5 Disc Edition",
+          "suggestion_count": 0,
+          "product_is_resolved": true,
+          "product_is_ambiguous": false,
+          "product_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "price_constraint_present": true,
+          "radius_constraint_present": true,
+          "console_source_agents_available": true
+        },
+        "goals": [
+          "resolve_console_product",
+          "avoid_console_edition_mixups",
+          "respect_user_price_and_radius_constraints",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_console_sources",
+          "handle_not_found"
+        ]
+      },
+      {
+        "agent_name": "ValueRankerAgent",
+        "selected_plan": "rank_available_deals",
+        "reason": "Deals are available, so the agent ranks them using price, shipping, trust, and distance instead of selecting randomly.",
+        "beliefs": {
+          "product_name": "PlayStation 5 Disc Edition",
+          "total_deal_count": 3,
+          "deals_available": true,
+          "used_or_refurbished_deal_count": 3,
+          "lower_trust_deal_count": 1,
+          "ranking_uses_price_shipping_trust_and_distance": true
+        },
+        "goals": [
+          "rank_local_console_deals_by_value",
+          "avoid_blindly_selecting_cheapest_offer",
+          "support_warning_generation"
+        ],
+        "considered_plans": [
+          "rank_available_deals",
+          "report_no_deals"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "61a9b530-945e-42b2-b89a-614bdfb87c79",
+    "scenario": "software_deal",
+    "query": "Crimson Desert",
+    "trace_count": 2,
+    "traces": [
+      {
+        "agent_name": "SoftwareCoordinatorAgent",
+        "selected_plan": "query_software_sources",
+        "reason": "The requested game title resolved to one exact title, so source agents can be queried safely.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "match_mode": "fuzzy",
+          "match_status": "resolved",
+          "resolved_game_title": "Crimson Desert",
+          "suggestion_count": 0,
+          "title_is_resolved": true,
+          "title_is_ambiguous": false,
+          "title_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "software_source_agents_available": true
+        },
+        "goals": [
+          "resolve_software_title",
+          "avoid_edition_mixups",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_software_sources",
+          "handle_not_found"
+        ]
+      },
+      {
+        "agent_name": "RecommendationAgent",
+        "selected_plan": "select_legitimate_and_warn",
+        "reason": "A EUR-comparable legitimate deal exists and gray-market offers are present, so the agent selects a legitimate deal and treats gray-market offers as warnings.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "total_deal_count": 14,
+          "legitimate_deal_count": 12,
+          "recommendable_legitimate_deal_count": 3,
+          "foreign_currency_deal_count": 9,
+          "gray_market_deal_count": 2,
+          "legitimate_deal_available": true,
+          "foreign_currency_deal_available": true,
+          "gray_market_available": true,
+          "gray_market_is_risky": true,
+          "do_not_compare_usd_as_eur": true
+        },
+        "goals": [
+          "recommend_best_legitimate_deal",
+          "avoid_mixing_currencies_without_conversion",
+          "avoid_recommending_gray_market_as_main_choice",
+          "warn_about_gray_market"
+        ],
+        "considered_plans": [
+          "select_legitimate_and_warn",
+          "select_legitimate_only",
+          "report_no_legitimate_deal"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "d8c19e8b-05b1-446d-af98-09fe6bf6e7df",
+    "scenario": "software_deal",
+    "query": "Crimson Desert",
+    "trace_count": 3,
+    "traces": [
+      {
+        "agent_name": "SoftwareCoordinatorAgent",
+        "selected_plan": "query_software_sources",
+        "reason": "The requested game title resolved to one exact title, so source agents can be queried safely.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "match_mode": "fuzzy",
+          "match_status": "resolved",
+          "resolved_game_title": "Crimson Desert",
+          "suggestion_count": 0,
+          "title_is_resolved": true,
+          "title_is_ambiguous": false,
+          "title_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "software_source_agents_available": true
+        },
+        "goals": [
+          "resolve_software_title",
+          "avoid_edition_mixups",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_software_sources",
+          "handle_not_found"
+        ]
+      },
+      {
+        "agent_name": "AuthorizedResellerAgent",
+        "selected_plan": "query_real_source",
+        "reason": "A real authorized reseller source is enabled, available, and returned deals, so the agent selects the real-source plan.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "match_mode": "exact",
+          "source_type": "authorized_reseller",
+          "real_source_enabled": true,
+          "real_source_available": true,
+          "real_source_returned_deals": true,
+          "mock_fallback_available": true,
+          "mock_source_available": true,
+          "preserve_demo_stability": true,
+          "real_source_error": null
+        },
+        "goals": [
+          "find_authorized_reseller_deals",
+          "preserve_demo_stability",
+          "prepare_for_real_source_integration"
+        ],
+        "considered_plans": [
+          "query_real_source",
+          "fallback_to_mock_source",
+          "use_mock_source",
+          "return_no_results"
+        ]
+      },
+      {
+        "agent_name": "RecommendationAgent",
+        "selected_plan": "select_legitimate_and_warn",
+        "reason": "A EUR-comparable legitimate deal exists and gray-market offers are present, so the agent selects a legitimate deal and treats gray-market offers as warnings.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "total_deal_count": 14,
+          "legitimate_deal_count": 12,
+          "recommendable_legitimate_deal_count": 3,
+          "foreign_currency_deal_count": 9,
+          "gray_market_deal_count": 2,
+          "legitimate_deal_available": true,
+          "foreign_currency_deal_available": true,
+          "gray_market_available": true,
+          "gray_market_is_risky": true,
+          "do_not_compare_usd_as_eur": true
+        },
+        "goals": [
+          "recommend_best_legitimate_deal",
+          "avoid_mixing_currencies_without_conversion",
+          "avoid_recommending_gray_market_as_main_choice",
+          "warn_about_gray_market"
+        ],
+        "considered_plans": [
+          "select_legitimate_and_warn",
+          "select_legitimate_only",
+          "report_no_legitimate_deal"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "d6b64cb4-3e05-40fc-9afb-f6d7ca814a31",
+    "scenario": "software_deal",
+    "query": "Crimson Desert",
+    "trace_count": 3,
+    "traces": [
+      {
+        "agent_name": "SoftwareCoordinatorAgent",
+        "selected_plan": "query_software_sources",
+        "reason": "The requested game title resolved to one exact title, so source agents can be queried safely.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "match_mode": "fuzzy",
+          "match_status": "resolved",
+          "resolved_game_title": "Crimson Desert",
+          "suggestion_count": 0,
+          "title_is_resolved": true,
+          "title_is_ambiguous": false,
+          "title_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "software_source_agents_available": true
+        },
+        "goals": [
+          "resolve_software_title",
+          "avoid_edition_mixups",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_software_sources",
+          "handle_not_found"
+        ]
+      },
+      {
+        "agent_name": "AuthorizedResellerAgent",
+        "selected_plan": "query_real_source",
+        "reason": "A real authorized reseller source is enabled, available, and returned deals, so the agent selects the real-source plan.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "match_mode": "exact",
+          "source_type": "authorized_reseller",
+          "real_source_enabled": true,
+          "real_source_available": true,
+          "real_source_returned_deals": true,
+          "mock_fallback_available": true,
+          "mock_source_available": true,
+          "preserve_demo_stability": true,
+          "real_source_error": null
+        },
+        "goals": [
+          "find_authorized_reseller_deals",
+          "preserve_demo_stability",
+          "prepare_for_real_source_integration"
+        ],
+        "considered_plans": [
+          "query_real_source",
+          "fallback_to_mock_source",
+          "use_mock_source",
+          "return_no_results"
+        ]
+      },
+      {
+        "agent_name": "RecommendationAgent",
+        "selected_plan": "select_legitimate_and_warn",
+        "reason": "A EUR-comparable legitimate deal exists and gray-market offers are present, so the agent selects a legitimate deal and treats gray-market offers as warnings.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "total_deal_count": 14,
+          "legitimate_deal_count": 12,
+          "recommendable_legitimate_deal_count": 3,
+          "foreign_currency_deal_count": 9,
+          "gray_market_deal_count": 2,
+          "legitimate_deal_available": true,
+          "foreign_currency_deal_available": true,
+          "gray_market_available": true,
+          "gray_market_is_risky": true,
+          "do_not_compare_usd_as_eur": true
+        },
+        "goals": [
+          "recommend_best_legitimate_deal",
+          "avoid_mixing_currencies_without_conversion",
+          "avoid_recommending_gray_market_as_main_choice",
+          "warn_about_gray_market"
+        ],
+        "considered_plans": [
+          "select_legitimate_and_warn",
+          "select_legitimate_only",
+          "report_no_legitimate_deal"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "77f7e097-7ce8-443d-878a-751a10a8c9da",
+    "scenario": "software_deal",
+    "query": "Crimson Desert",
+    "trace_count": 3,
+    "traces": [
+      {
+        "agent_name": "SoftwareCoordinatorAgent",
+        "selected_plan": "query_software_sources",
+        "reason": "The requested game title resolved to one exact title, so source agents can be queried safely.",
+        "beliefs": {
+          "game_title": "Crimson desert",
+          "match_mode": "fuzzy",
+          "match_status": "resolved",
+          "resolved_game_title": "Crimson Desert",
+          "suggestion_count": 0,
+          "title_is_resolved": true,
+          "title_is_ambiguous": false,
+          "title_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "software_source_agents_available": true
+        },
+        "goals": [
+          "resolve_software_title",
+          "avoid_edition_mixups",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_software_sources",
+          "handle_not_found"
+        ]
+      },
+      {
+        "agent_name": "AuthorizedResellerAgent",
+        "selected_plan": "query_real_source",
+        "reason": "A real authorized reseller source is enabled, available, and returned deals, so the agent selects the real-source plan.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "match_mode": "exact",
+          "source_type": "authorized_reseller",
+          "real_source_enabled": true,
+          "real_source_available": true,
+          "real_source_returned_deals": true,
+          "mock_fallback_available": true,
+          "mock_source_available": true,
+          "preserve_demo_stability": true,
+          "real_source_error": null
+        },
+        "goals": [
+          "find_authorized_reseller_deals",
+          "preserve_demo_stability",
+          "prepare_for_real_source_integration"
+        ],
+        "considered_plans": [
+          "query_real_source",
+          "fallback_to_mock_source",
+          "use_mock_source",
+          "return_no_results"
+        ]
+      },
+      {
+        "agent_name": "RecommendationAgent",
+        "selected_plan": "select_legitimate_and_warn",
+        "reason": "A EUR-comparable legitimate deal exists and gray-market offers are present, so the agent selects a legitimate deal and treats gray-market offers as warnings.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "total_deal_count": 14,
+          "legitimate_deal_count": 12,
+          "recommendable_legitimate_deal_count": 12,
+          "foreign_currency_deal_count": 0,
+          "gray_market_deal_count": 2,
+          "legitimate_deal_available": true,
+          "foreign_currency_deal_available": false,
+          "gray_market_available": true,
+          "gray_market_is_risky": true,
+          "do_not_compare_usd_as_eur": true
+        },
+        "goals": [
+          "recommend_best_legitimate_deal",
+          "avoid_mixing_currencies_without_conversion",
+          "avoid_recommending_gray_market_as_main_choice",
+          "warn_about_gray_market"
+        ],
+        "considered_plans": [
+          "select_legitimate_and_warn",
+          "select_legitimate_only",
+          "report_no_legitimate_deal"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "17d429b5-648e-4726-9d91-75a2230ad954",
+    "scenario": "software_deal",
+    "query": "crimson",
+    "trace_count": 1,
+    "traces": [
+      {
+        "agent_name": "SoftwareCoordinatorAgent",
+        "selected_plan": "handle_ambiguity",
+        "reason": "The requested game title is ambiguous, so the coordinator must ask the user to choose an exact title before querying source agents.",
+        "beliefs": {
+          "game_title": "crimson",
+          "match_mode": "fuzzy",
+          "match_status": "ambiguous",
+          "resolved_game_title": null,
+          "suggestion_count": 2,
+          "title_is_resolved": false,
+          "title_is_ambiguous": true,
+          "title_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "software_source_agents_available": true
+        },
+        "goals": [
+          "resolve_software_title",
+          "avoid_edition_mixups",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_software_sources",
+          "handle_not_found"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "e57fc548-0191-48af-804d-618f8fdf376c",
+    "scenario": "software_deal",
+    "query": "Crimson Desert",
+    "trace_count": 3,
+    "traces": [
+      {
+        "agent_name": "SoftwareCoordinatorAgent",
+        "selected_plan": "query_software_sources",
+        "reason": "The requested game title resolved to one exact title, so source agents can be queried safely.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "match_mode": "exact",
+          "match_status": "resolved",
+          "resolved_game_title": "Crimson Desert",
+          "suggestion_count": 0,
+          "title_is_resolved": true,
+          "title_is_ambiguous": false,
+          "title_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "software_source_agents_available": true
+        },
+        "goals": [
+          "resolve_software_title",
+          "avoid_edition_mixups",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_software_sources",
+          "handle_not_found"
+        ]
+      },
+      {
+        "agent_name": "AuthorizedResellerAgent",
+        "selected_plan": "query_real_source",
+        "reason": "A real authorized reseller source is enabled, available, and returned deals, so the agent selects the real-source plan.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "match_mode": "exact",
+          "source_type": "authorized_reseller",
+          "real_source_enabled": true,
+          "real_source_available": true,
+          "real_source_returned_deals": true,
+          "mock_fallback_available": true,
+          "mock_source_available": true,
+          "preserve_demo_stability": true,
+          "real_source_error": null
+        },
+        "goals": [
+          "find_authorized_reseller_deals",
+          "preserve_demo_stability",
+          "prepare_for_real_source_integration"
+        ],
+        "considered_plans": [
+          "query_real_source",
+          "fallback_to_mock_source",
+          "use_mock_source",
+          "return_no_results"
+        ]
+      },
+      {
+        "agent_name": "RecommendationAgent",
+        "selected_plan": "select_legitimate_and_warn",
+        "reason": "A EUR-comparable legitimate deal exists and gray-market offers are present, so the agent selects a legitimate deal and treats gray-market offers as warnings.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "total_deal_count": 14,
+          "legitimate_deal_count": 12,
+          "recommendable_legitimate_deal_count": 12,
+          "foreign_currency_deal_count": 0,
+          "gray_market_deal_count": 2,
+          "legitimate_deal_available": true,
+          "foreign_currency_deal_available": false,
+          "gray_market_available": true,
+          "gray_market_is_risky": true,
+          "do_not_compare_usd_as_eur": true
+        },
+        "goals": [
+          "recommend_best_legitimate_deal",
+          "avoid_mixing_currencies_without_conversion",
+          "avoid_recommending_gray_market_as_main_choice",
+          "warn_about_gray_market"
+        ],
+        "considered_plans": [
+          "select_legitimate_and_warn",
+          "select_legitimate_only",
+          "report_no_legitimate_deal"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "c3201f96-13d3-49fc-8d65-3db68d685013",
+    "scenario": "software_deal",
+    "query": "crimson",
+    "trace_count": 1,
+    "traces": [
+      {
+        "agent_name": "SoftwareCoordinatorAgent",
+        "selected_plan": "handle_ambiguity",
+        "reason": "The requested game title is ambiguous, so the coordinator must ask the user to choose an exact title before querying source agents.",
+        "beliefs": {
+          "game_title": "crimson",
+          "match_mode": "fuzzy",
+          "match_status": "ambiguous",
+          "resolved_game_title": null,
+          "suggestion_count": 2,
+          "title_is_resolved": false,
+          "title_is_ambiguous": true,
+          "title_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "software_source_agents_available": true
+        },
+        "goals": [
+          "resolve_software_title",
+          "avoid_edition_mixups",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_software_sources",
+          "handle_not_found"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "e3327e6a-6362-4b6b-933c-95b4412ae7e9",
+    "scenario": "software_deal",
+    "query": "Crimson Desert Deluxe Edition",
+    "trace_count": 3,
+    "traces": [
+      {
+        "agent_name": "SoftwareCoordinatorAgent",
+        "selected_plan": "query_software_sources",
+        "reason": "The requested game title resolved to one exact title, so source agents can be queried safely.",
+        "beliefs": {
+          "game_title": "Crimson Desert Deluxe Edition",
+          "match_mode": "exact",
+          "match_status": "resolved",
+          "resolved_game_title": "Crimson Desert Deluxe Edition",
+          "suggestion_count": 0,
+          "title_is_resolved": true,
+          "title_is_ambiguous": false,
+          "title_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "software_source_agents_available": true
+        },
+        "goals": [
+          "resolve_software_title",
+          "avoid_edition_mixups",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_software_sources",
+          "handle_not_found"
+        ]
+      },
+      {
+        "agent_name": "AuthorizedResellerAgent",
+        "selected_plan": "query_real_source",
+        "reason": "A real authorized reseller source is enabled, available, and returned deals, so the agent selects the real-source plan.",
+        "beliefs": {
+          "game_title": "Crimson Desert Deluxe Edition",
+          "match_mode": "exact",
+          "source_type": "authorized_reseller",
+          "real_source_enabled": true,
+          "real_source_available": true,
+          "real_source_returned_deals": true,
+          "mock_fallback_available": true,
+          "mock_source_available": true,
+          "preserve_demo_stability": true,
+          "real_source_error": null
+        },
+        "goals": [
+          "find_authorized_reseller_deals",
+          "preserve_demo_stability",
+          "prepare_for_real_source_integration"
+        ],
+        "considered_plans": [
+          "query_real_source",
+          "fallback_to_mock_source",
+          "use_mock_source",
+          "return_no_results"
+        ]
+      },
+      {
+        "agent_name": "RecommendationAgent",
+        "selected_plan": "select_legitimate_only",
+        "reason": "At least one EUR-comparable legitimate deal exists and no gray-market warning is needed.",
+        "beliefs": {
+          "game_title": "Crimson Desert Deluxe Edition",
+          "total_deal_count": 2,
+          "legitimate_deal_count": 2,
+          "recommendable_legitimate_deal_count": 2,
+          "foreign_currency_deal_count": 0,
+          "gray_market_deal_count": 0,
+          "legitimate_deal_available": true,
+          "foreign_currency_deal_available": false,
+          "gray_market_available": false,
+          "gray_market_is_risky": true,
+          "do_not_compare_usd_as_eur": true
+        },
+        "goals": [
+          "recommend_best_legitimate_deal",
+          "avoid_mixing_currencies_without_conversion",
+          "avoid_recommending_gray_market_as_main_choice",
+          "warn_about_gray_market"
+        ],
+        "considered_plans": [
+          "select_legitimate_and_warn",
+          "select_legitimate_only",
+          "report_no_legitimate_deal"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "cb8af05e-a0ee-492e-8ef7-1d9828cdddff",
+    "scenario": "software_deal",
+    "query": "crimson",
+    "trace_count": 1,
+    "traces": [
+      {
+        "agent_name": "SoftwareCoordinatorAgent",
+        "selected_plan": "handle_ambiguity",
+        "reason": "The requested game title is ambiguous, so the coordinator must ask the user to choose an exact title before querying source agents.",
+        "beliefs": {
+          "game_title": "crimson",
+          "match_mode": "fuzzy",
+          "match_status": "ambiguous",
+          "resolved_game_title": null,
+          "suggestion_count": 2,
+          "title_is_resolved": false,
+          "title_is_ambiguous": true,
+          "title_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "software_source_agents_available": true
+        },
+        "goals": [
+          "resolve_software_title",
+          "avoid_edition_mixups",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_software_sources",
+          "handle_not_found"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "1f6f5118-f760-450e-9107-16cf17914258",
+    "scenario": "software_deal",
+    "query": "Crimson Desert",
+    "trace_count": 3,
+    "traces": [
+      {
+        "agent_name": "SoftwareCoordinatorAgent",
+        "selected_plan": "query_software_sources",
+        "reason": "The requested game title resolved to one exact title, so source agents can be queried safely.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "match_mode": "exact",
+          "match_status": "resolved",
+          "resolved_game_title": "Crimson Desert",
+          "suggestion_count": 0,
+          "title_is_resolved": true,
+          "title_is_ambiguous": false,
+          "title_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "software_source_agents_available": true
+        },
+        "goals": [
+          "resolve_software_title",
+          "avoid_edition_mixups",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_software_sources",
+          "handle_not_found"
+        ]
+      },
+      {
+        "agent_name": "AuthorizedResellerAgent",
+        "selected_plan": "query_real_source",
+        "reason": "A real authorized reseller source is enabled, available, and returned deals, so the agent selects the real-source plan.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "match_mode": "exact",
+          "source_type": "authorized_reseller",
+          "real_source_enabled": true,
+          "real_source_available": true,
+          "real_source_returned_deals": true,
+          "mock_fallback_available": true,
+          "mock_source_available": true,
+          "preserve_demo_stability": true,
+          "real_source_error": null
+        },
+        "goals": [
+          "find_authorized_reseller_deals",
+          "preserve_demo_stability",
+          "prepare_for_real_source_integration"
+        ],
+        "considered_plans": [
+          "query_real_source",
+          "fallback_to_mock_source",
+          "use_mock_source",
+          "return_no_results"
+        ]
+      },
+      {
+        "agent_name": "RecommendationAgent",
+        "selected_plan": "select_legitimate_and_warn",
+        "reason": "A EUR-comparable legitimate deal exists and gray-market offers are present, so the agent selects a legitimate deal and treats gray-market offers as warnings.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "total_deal_count": 14,
+          "legitimate_deal_count": 12,
+          "recommendable_legitimate_deal_count": 12,
+          "foreign_currency_deal_count": 0,
+          "gray_market_deal_count": 2,
+          "legitimate_deal_available": true,
+          "foreign_currency_deal_available": false,
+          "gray_market_available": true,
+          "gray_market_is_risky": true,
+          "do_not_compare_usd_as_eur": true
+        },
+        "goals": [
+          "recommend_best_legitimate_deal",
+          "avoid_mixing_currencies_without_conversion",
+          "avoid_recommending_gray_market_as_main_choice",
+          "warn_about_gray_market"
+        ],
+        "considered_plans": [
+          "select_legitimate_and_warn",
+          "select_legitimate_only",
+          "report_no_legitimate_deal"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "30ad8b80-9803-4c1d-a92e-9cd8c15db574",
+    "scenario": "software_deal",
+    "query": "crimson",
+    "trace_count": 1,
+    "traces": [
+      {
+        "agent_name": "SoftwareCoordinatorAgent",
+        "selected_plan": "handle_ambiguity",
+        "reason": "The requested game title is ambiguous, so the coordinator must ask the user to choose an exact title before querying source agents.",
+        "beliefs": {
+          "game_title": "crimson",
+          "match_mode": "fuzzy",
+          "match_status": "ambiguous",
+          "resolved_game_title": null,
+          "suggestion_count": 2,
+          "title_is_resolved": false,
+          "title_is_ambiguous": true,
+          "title_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "software_source_agents_available": true
+        },
+        "goals": [
+          "resolve_software_title",
+          "avoid_edition_mixups",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_software_sources",
+          "handle_not_found"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "fa233b6b-d993-4b73-8ee8-80e0d2a85526",
+    "scenario": "software_deal",
+    "query": "Crimson Desert",
+    "trace_count": 3,
+    "traces": [
+      {
+        "agent_name": "SoftwareCoordinatorAgent",
+        "selected_plan": "query_software_sources",
+        "reason": "The requested game title resolved to one exact title, so source agents can be queried safely.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "match_mode": "exact",
+          "match_status": "resolved",
+          "resolved_game_title": "Crimson Desert",
+          "suggestion_count": 0,
+          "title_is_resolved": true,
+          "title_is_ambiguous": false,
+          "title_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "software_source_agents_available": true
+        },
+        "goals": [
+          "resolve_software_title",
+          "avoid_edition_mixups",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_software_sources",
+          "handle_not_found"
+        ]
+      },
+      {
+        "agent_name": "AuthorizedResellerAgent",
+        "selected_plan": "query_real_source",
+        "reason": "A real authorized reseller source is enabled, available, and returned deals, so the agent selects the real-source plan.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "match_mode": "exact",
+          "source_type": "authorized_reseller",
+          "real_source_enabled": true,
+          "real_source_available": true,
+          "real_source_returned_deals": true,
+          "mock_fallback_available": true,
+          "mock_source_available": true,
+          "preserve_demo_stability": true,
+          "real_source_error": null
+        },
+        "goals": [
+          "find_authorized_reseller_deals",
+          "preserve_demo_stability",
+          "prepare_for_real_source_integration"
+        ],
+        "considered_plans": [
+          "query_real_source",
+          "fallback_to_mock_source",
+          "use_mock_source",
+          "return_no_results"
+        ]
+      },
+      {
+        "agent_name": "RecommendationAgent",
+        "selected_plan": "select_legitimate_and_warn",
+        "reason": "A EUR-comparable legitimate deal exists and gray-market offers are present, so the agent selects a legitimate deal and treats gray-market offers as warnings.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "total_deal_count": 10,
+          "legitimate_deal_count": 8,
+          "recommendable_legitimate_deal_count": 8,
+          "foreign_currency_deal_count": 0,
+          "gray_market_deal_count": 2,
+          "legitimate_deal_available": true,
+          "foreign_currency_deal_available": false,
+          "gray_market_available": true,
+          "gray_market_is_risky": true,
+          "do_not_compare_usd_as_eur": true
+        },
+        "goals": [
+          "recommend_best_legitimate_deal",
+          "avoid_mixing_currencies_without_conversion",
+          "avoid_recommending_gray_market_as_main_choice",
+          "warn_about_gray_market"
+        ],
+        "considered_plans": [
+          "select_legitimate_and_warn",
+          "select_legitimate_only",
+          "report_no_legitimate_deal"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "2a14e93f-829e-45f1-b7bb-0a141ead647c",
+    "scenario": "local_console_search",
+    "query": "Playstation",
+    "trace_count": 1,
+    "traces": [
+      {
+        "agent_name": "LocalCoordinatorAgent",
+        "selected_plan": "handle_ambiguity",
+        "reason": "The requested console product is ambiguous, so the coordinator must ask the user to choose an exact product before querying source agents.",
+        "beliefs": {
+          "product_name": "Playstation",
+          "max_price": 500.0,
+          "radius_km": 12.0,
+          "match_mode": "fuzzy",
+          "match_status": "ambiguous",
+          "resolved_product_name": null,
+          "suggestion_count": 2,
+          "product_is_resolved": false,
+          "product_is_ambiguous": true,
+          "product_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "price_constraint_present": true,
+          "radius_constraint_present": true,
+          "console_source_agents_available": true
+        },
+        "goals": [
+          "resolve_console_product",
+          "avoid_console_edition_mixups",
+          "respect_user_price_and_radius_constraints",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_console_sources",
+          "handle_not_found"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "2244751b-4d76-4531-84d5-01b5ad41de2d",
+    "scenario": "local_console_search",
+    "query": "PlayStation 5 Disc Edition",
+    "trace_count": 2,
+    "traces": [
+      {
+        "agent_name": "LocalCoordinatorAgent",
+        "selected_plan": "query_console_sources",
+        "reason": "The requested console product resolved to one exact title, so official and marketplace source agents can be queried safely.",
+        "beliefs": {
+          "product_name": "PlayStation 5 Disc Edition",
+          "max_price": 500.0,
+          "radius_km": 12.0,
+          "match_mode": "exact",
+          "match_status": "resolved",
+          "resolved_product_name": "PlayStation 5 Disc Edition",
+          "suggestion_count": 0,
+          "product_is_resolved": true,
+          "product_is_ambiguous": false,
+          "product_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "price_constraint_present": true,
+          "radius_constraint_present": true,
+          "console_source_agents_available": true
+        },
+        "goals": [
+          "resolve_console_product",
+          "avoid_console_edition_mixups",
+          "respect_user_price_and_radius_constraints",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_console_sources",
+          "handle_not_found"
+        ]
+      },
+      {
+        "agent_name": "ValueRankerAgent",
+        "selected_plan": "rank_available_deals",
+        "reason": "Deals are available, so the agent ranks them using price, shipping, trust, and distance instead of selecting randomly.",
+        "beliefs": {
+          "product_name": "PlayStation 5 Disc Edition",
+          "total_deal_count": 3,
+          "deals_available": true,
+          "used_or_refurbished_deal_count": 3,
+          "lower_trust_deal_count": 1,
+          "ranking_uses_price_shipping_trust_and_distance": true
+        },
+        "goals": [
+          "rank_local_console_deals_by_value",
+          "avoid_blindly_selecting_cheapest_offer",
+          "support_warning_generation"
+        ],
+        "considered_plans": [
+          "rank_available_deals",
+          "report_no_deals"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "7725d477-fdac-4400-8e0a-ba32d236a884",
+    "scenario": "software_deal",
+    "query": "crimson",
+    "trace_count": 1,
+    "traces": [
+      {
+        "agent_name": "SoftwareCoordinatorAgent",
+        "selected_plan": "handle_ambiguity",
+        "reason": "The requested game title is ambiguous, so the coordinator must ask the user to choose an exact title before querying source agents.",
+        "beliefs": {
+          "game_title": "crimson",
+          "match_mode": "fuzzy",
+          "match_status": "ambiguous",
+          "resolved_game_title": null,
+          "suggestion_count": 2,
+          "title_is_resolved": false,
+          "title_is_ambiguous": true,
+          "title_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "software_source_agents_available": true
+        },
+        "goals": [
+          "resolve_software_title",
+          "avoid_edition_mixups",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_software_sources",
+          "handle_not_found"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "3f22c684-b747-4b4b-baac-c32497daded2",
+    "scenario": "software_deal",
+    "query": "Crimson Desert",
+    "trace_count": 3,
+    "traces": [
+      {
+        "agent_name": "SoftwareCoordinatorAgent",
+        "selected_plan": "query_software_sources",
+        "reason": "The requested game title resolved to one exact title, so source agents can be queried safely.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "match_mode": "exact",
+          "match_status": "resolved",
+          "resolved_game_title": "Crimson Desert",
+          "suggestion_count": 0,
+          "title_is_resolved": true,
+          "title_is_ambiguous": false,
+          "title_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "software_source_agents_available": true
+        },
+        "goals": [
+          "resolve_software_title",
+          "avoid_edition_mixups",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_software_sources",
+          "handle_not_found"
+        ]
+      },
+      {
+        "agent_name": "AuthorizedResellerAgent",
+        "selected_plan": "query_real_source",
+        "reason": "A real authorized reseller source is enabled, available, and returned deals, so the agent selects the real-source plan.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "match_mode": "exact",
+          "source_type": "authorized_reseller",
+          "real_source_enabled": true,
+          "real_source_available": true,
+          "real_source_returned_deals": true,
+          "mock_fallback_available": true,
+          "mock_source_available": true,
+          "preserve_demo_stability": true,
+          "real_source_error": null
+        },
+        "goals": [
+          "find_authorized_reseller_deals",
+          "preserve_demo_stability",
+          "prepare_for_real_source_integration"
+        ],
+        "considered_plans": [
+          "query_real_source",
+          "fallback_to_mock_source",
+          "use_mock_source",
+          "return_no_results"
+        ]
+      },
+      {
+        "agent_name": "RecommendationAgent",
+        "selected_plan": "select_legitimate_and_warn",
+        "reason": "A EUR-comparable legitimate deal exists and gray-market offers are present, so the agent selects a legitimate deal and treats gray-market offers as warnings.",
+        "beliefs": {
+          "game_title": "Crimson Desert",
+          "total_deal_count": 10,
+          "legitimate_deal_count": 8,
+          "recommendable_legitimate_deal_count": 8,
+          "foreign_currency_deal_count": 0,
+          "gray_market_deal_count": 2,
+          "legitimate_deal_available": true,
+          "foreign_currency_deal_available": false,
+          "gray_market_available": true,
+          "gray_market_is_risky": true,
+          "do_not_compare_usd_as_eur": true
+        },
+        "goals": [
+          "recommend_best_legitimate_deal",
+          "avoid_mixing_currencies_without_conversion",
+          "avoid_recommending_gray_market_as_main_choice",
+          "warn_about_gray_market"
+        ],
+        "considered_plans": [
+          "select_legitimate_and_warn",
+          "select_legitimate_only",
+          "report_no_legitimate_deal"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "f34ef5d7-852f-4e60-b98c-895899dd8cdc",
+    "scenario": "local_console_search",
+    "query": "Playstation",
+    "trace_count": 1,
+    "traces": [
+      {
+        "agent_name": "LocalCoordinatorAgent",
+        "selected_plan": "handle_ambiguity",
+        "reason": "The requested console product is ambiguous, so the coordinator must ask the user to choose an exact product before querying source agents.",
+        "beliefs": {
+          "product_name": "Playstation",
+          "max_price": 500.0,
+          "radius_km": 12.0,
+          "match_mode": "fuzzy",
+          "match_status": "ambiguous",
+          "resolved_product_name": null,
+          "suggestion_count": 2,
+          "product_is_resolved": false,
+          "product_is_ambiguous": true,
+          "product_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "price_constraint_present": true,
+          "radius_constraint_present": true,
+          "console_source_agents_available": true
+        },
+        "goals": [
+          "resolve_console_product",
+          "avoid_console_edition_mixups",
+          "respect_user_price_and_radius_constraints",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_console_sources",
+          "handle_not_found"
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "eb90a093-7c41-44d2-bd3e-abb062eb86e2",
+    "scenario": "local_console_search",
+    "query": "PlayStation 5 Disc Edition",
+    "trace_count": 2,
+    "traces": [
+      {
+        "agent_name": "LocalCoordinatorAgent",
+        "selected_plan": "query_console_sources",
+        "reason": "The requested console product resolved to one exact title, so official and marketplace source agents can be queried safely.",
+        "beliefs": {
+          "product_name": "PlayStation 5 Disc Edition",
+          "max_price": 500.0,
+          "radius_km": 12.0,
+          "match_mode": "exact",
+          "match_status": "resolved",
+          "resolved_product_name": "PlayStation 5 Disc Edition",
+          "suggestion_count": 0,
+          "product_is_resolved": true,
+          "product_is_ambiguous": false,
+          "product_not_found": false,
+          "exact_match_required_before_source_query": true,
+          "price_constraint_present": true,
+          "radius_constraint_present": true,
+          "console_source_agents_available": true
+        },
+        "goals": [
+          "resolve_console_product",
+          "avoid_console_edition_mixups",
+          "respect_user_price_and_radius_constraints",
+          "query_sources_only_after_resolution"
+        ],
+        "considered_plans": [
+          "handle_ambiguity",
+          "query_console_sources",
+          "handle_not_found"
+        ]
+      },
+      {
+        "agent_name": "ValueRankerAgent",
+        "selected_plan": "rank_available_deals",
+        "reason": "Deals are available, so the agent ranks them using price, shipping, trust, and distance instead of selecting randomly.",
+        "beliefs": {
+          "product_name": "PlayStation 5 Disc Edition",
+          "total_deal_count": 3,
+          "deals_available": true,
+          "used_or_refurbished_deal_count": 3,
+          "lower_trust_deal_count": 1,
+          "ranking_uses_price_shipping_trust_and_distance": true
+        },
+        "goals": [
+          "rank_local_console_deals_by_value",
+          "avoid_blindly_selecting_cheapest_offer",
+          "support_warning_generation"
+        ],
+        "considered_plans": [
+          "rank_available_deals",
+          "report_no_deals"
+        ]
+      }
+    ]
+  }
+]
